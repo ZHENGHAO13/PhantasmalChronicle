@@ -29,10 +29,6 @@ public final class DialogueTypewriterSoundPlayer {
         playUiSound(soundEventId, pitch, volume);
     }
 
-    public static void playPreview(String soundEventId, float volume) {
-        playUiSound(soundEventId, 1.0F, volume);
-    }
-
     private static void playUiSound(String soundEventId, float pitch, float volume) {
         Minecraft minecraft = Minecraft.getInstance();
         if (minecraft.level == null || soundEventId == null || soundEventId.isBlank()) {

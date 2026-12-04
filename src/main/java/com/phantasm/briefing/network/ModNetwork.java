@@ -14,9 +14,7 @@ import com.phantasm.briefing.network.packet.OpenQuestTreeS2CPacket;
 import com.phantasm.briefing.network.packet.OpenDialogueNodeS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletScreenS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletShopS2CPacket;
-import com.phantasm.briefing.network.packet.PreviewDialogueVoiceS2CPacket;
 import com.phantasm.briefing.network.packet.PurchaseWalletShopOfferC2SPacket;
-import com.phantasm.briefing.network.packet.RefreshQuestContentS2CPacket;
 import com.phantasm.briefing.network.packet.SetQuestTrackerHudVisibilityS2CPacket;
 import com.phantasm.briefing.network.packet.SetTrackedQuestC2SPacket;
 import com.phantasm.briefing.network.packet.SyncQuestHintTargetS2CPacket;
@@ -28,7 +26,7 @@ import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
-    private static final String PROTOCOL_VERSION = "15";
+    private static final String PROTOCOL_VERSION = "17";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.ChannelBuilder
             .named(ResourceLocation.fromNamespaceAndPath(PhantasmBriefing.MOD_ID, "main"))
@@ -55,12 +53,6 @@ public final class ModNetwork {
                 .consumerMainThread(CloseDialogueSessionS2CPacket::handle)
                 .add();
 
-        CHANNEL.messageBuilder(PreviewDialogueVoiceS2CPacket.class, nextId(), NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(PreviewDialogueVoiceS2CPacket::encode)
-                .decoder(PreviewDialogueVoiceS2CPacket::decode)
-                .consumerMainThread(PreviewDialogueVoiceS2CPacket::handle)
-                .add();
-
         CHANNEL.messageBuilder(DialogueNodeFinishedC2SPacket.class, nextId(), NetworkDirection.PLAY_TO_SERVER)
                 .encoder(DialogueNodeFinishedC2SPacket::encode)
                 .decoder(DialogueNodeFinishedC2SPacket::decode)
@@ -83,12 +75,6 @@ public final class ModNetwork {
                 .encoder(OpenQuestJournalS2CPacket::encode)
                 .decoder(OpenQuestJournalS2CPacket::decode)
                 .consumerMainThread(OpenQuestJournalS2CPacket::handle)
-                .add();
-
-        CHANNEL.messageBuilder(RefreshQuestContentS2CPacket.class, nextId(), NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(RefreshQuestContentS2CPacket::encode)
-                .decoder(RefreshQuestContentS2CPacket::decode)
-                .consumerMainThread(RefreshQuestContentS2CPacket::handle)
                 .add();
 
         CHANNEL.messageBuilder(OpenQuestJournalC2SPacket.class, nextId(), NetworkDirection.PLAY_TO_SERVER)

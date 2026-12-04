@@ -1,4 +1,8 @@
-# PhantasmalChronicle
+# PhantasmBriefing · 幻想手札
+
+<img src="docs/assets/mini.png" alt="PhantasmBriefing logo" width="160">
+
+[CurseForge](https://www.curseforge.com/minecraft/mc-mods/phantasmbriefing) · [GitHub Releases](https://github.com/ZHENGHAO13/PhantasmalChronicle/releases) · [问题反馈 / Issues](https://github.com/ZHENGHAO13/PhantasmalChronicle/issues)
 
 **用任务、对话与 NPC 串起你的 Minecraft 冒险。**
 
@@ -6,7 +10,7 @@
 
 [简体中文](#简体中文) · [English](#english)
 
-Minecraft **1.20.1** · Forge **47.4.10** · Java **17** · **Alpha** · [GPL-3.0-only](LICENSE)
+Minecraft **1.20.1** · Forge **47.4.10** · Java **17** · **release-1.0.0** · [GPL-3.0-only](LICENSE)
 
 ## 简体中文
 
@@ -14,7 +18,7 @@ PhantasmalChronicle 是一个面向 Minecraft 整合包与剧情内容创作者�
 
 仓库名称为 `PhantasmalChronicle`，游戏内模组名称为 `PhantasmBriefing`，模组 ID 为 `phantasmbriefing`。
 
-> **开发状态：** 当前版本为 `alpha-0.1.0+build.1`。这是可构建的 Alpha 源码交付，尚未完成全面的游戏内与多人联机验收。变更见 [CHANGELOG](CHANGELOG.md)，使用前请阅读[开发与已知限制](#开发与已知限制)。
+> **发布状态：** 当前版本为 `release-1.0.0`，包含模组 JAR 与完整源码。2026-12-04 已提交 CurseForge，平台审核通过后自动公开。尚未完成全面的游戏内与多人联机验收。变更见 [CHANGELOG](CHANGELOG.md)，使用前请阅读[开发与已知限制](#开发与已知限制)。
 
 ### 功能概览
 
@@ -22,7 +26,7 @@ PhantasmalChronicle 是一个面向 Minecraft 整合包与剧情内容创作者�
 - **NPC 与对话：** 分支选项、逐字显示、世界内对话气泡；通过对话接取任务、推进目标、设置旗标、发放物品或打开商店。可将现有实体绑定为任务 NPC，并配置结构内生成规则。
 - **旅者手册：** 以章节与页面组织说明和剧情内容，关联任务解锁与阅读目标。
 - **钱包与交易：** 配置物品货币、钱包商店和独立交易。默认余额来自玩家持有的对应物品；另有 Lightman's Currency 兼容实现。
-- **外置内容与热加载：** 通过 JSON 编写任务、对话、NPC 绑定、钱包、商店和交易，使用重载命令加载修改；运行时也保留了本机编辑器热加载接口。
+- **外置内容与热加载：** 通过 JSON 编写任务、对话、NPC 绑定、钱包、商店和交易，使用重载命令加载修改。
 
 以上描述对应源码中的功能模块；当前构建和运行验证状态见下文。
 
@@ -47,7 +51,7 @@ PhantasmalChronicle 是一个面向 Minecraft 整合包与剧情内容创作者�
 
 ### 安装与内容入门
 
-取得**通过构建和运行验证的模组 JAR** 后：
+安装本次模组 JAR：
 
 1. 准备 Minecraft 1.20.1 + Forge 实例，将 JAR 放入实例的 `mods/`。多人游戏的客户端和服务器均应安装相同版本。
 2. 在实例中创建 `config/phantasmbriefing/briefing_pack/`，放入自己编写的内容；也可参考 [examples/briefing_pack](examples/briefing_pack)。示例用于了解格式，使用前需核对任务与对话之间的引用。
@@ -72,11 +76,7 @@ config/phantasmbriefing/briefing_pack/
 
 ### 编辑与重载内容
 
-仓库包含 [Phantasm Maker 网页编辑器](tools/phantasm_maker/index.html)及[中英使用说明](tools/phantasm_maker/README.md)。下载仓库后，用支持目录读写的浏览器打开本地 `index.html`，选择整合包根目录，即可编辑任务、旅者手册、对话、NPC 和经济内容，再检查并写入内容包。GitHub 文件页只展示源码，不会运行编辑器。
-
-也可使用文本编辑器参考示例编写 JSON，将文件放入对应的 `briefing_pack` 子目录，核对 ID 与引用后执行 `/pbriefing reload` 或 `/reload`。
-
-运行时保留的编辑器热加载桥接仅监听本机 `127.0.0.1:38471`。编辑远程服务器内容时，需要将内容包同步到服务器，再由管理员重载。
+使用文本编辑器参考示例编写 JSON，将文件放入对应的 briefing_pack 子目录，核对 ID 与引用后执行 /pbriefing reload 或 /reload。远程服务器需先同步内容包文件，再由管理员执行重载。
 
 ### 常用管理命令
 
@@ -111,12 +111,12 @@ sh ./gradlew build
 sh ./gradlew runClient
 ```
 
-首次构建需要联网下载 Gradle、Forge 和依赖。成功构建后的 JAR 位于 `build/libs/`，当前文件名为 `phantasmbriefing-alpha-0.1.0+build.1.jar`。`releaseMod` 任务用于清理后重建。构建仅依赖本仓库交付的源码、资源、构建配置以及声明的外部依赖。
+首次构建需要联网下载 Gradle、Forge 和依赖。成功构建后的 JAR 位于 `build/libs/`，当前文件名为 `phantasmbriefing-release-1.0.0.jar`。`releaseMod` 任务用于清理后重建。构建仅依赖本仓库交付的源码、资源、构建配置以及声明的外部依赖。
 
 **当前源码快照的限制：**
 
 - 本次验证覆盖源码编译、资源处理与 JAR 打包，不等同于全部游戏功能和多人联机验收通过。
-- 本版本更新了任务追踪与日志的网络数据格式，协议版本为 `15`。客户端与服务器必须使用相同版本；旧版协议 `14` 不兼容。
+- 本版本更新了任务追踪与日志的网络数据格式，协议版本为 `17`。客户端与服务器必须使用相同版本；此前协议 `15` 和本地快照协议 `16` 不兼容。
 - 对话音效定义与音频资源需配套提供。当前仓库没有内置默认对话音频；需要声音的内容包应同时提供对应客户端资源包。
 - 示例和运行时正在迭代，部分旧字段或示例引用可能不一致。新增内容应以当前 Java 数据解析代码为准。
 
@@ -129,7 +129,6 @@ sh ./gradlew runClient
 | `src/main/java/` | 模组源码 |
 | `src/main/resources/` | 模组元数据、语言文件与资源 |
 | `examples/briefing_pack/` | 外置内容示例 |
-| `tools/phantasm_maker/` | Phantasm Maker 网页编辑器与使用说明 |
 | `gradle/`、`gradlew*` | Gradle Wrapper |
 | `CHANGELOG.md` | 对外版本变更说明 |
 
@@ -147,7 +146,7 @@ PhantasmalChronicle is a project for Minecraft modpack and story creators. It pr
 
 The repository is named `PhantasmalChronicle`; the in-game mod name is `PhantasmBriefing`, and its mod ID is `phantasmbriefing`.
 
-> **Development status:** The current version is `alpha-0.1.0+build.1`. This is a buildable Alpha source distribution; comprehensive in-game and multiplayer validation is still pending. See [CHANGELOG](CHANGELOG.md) and [Development and known limitations](#development-and-known-limitations).
+> **Release status:** The current version is `release-1.0.0`, with a mod JAR and complete sources. Submitted to CurseForge on 2026-12-04 for automatic publication after approval. Comprehensive in-game and multiplayer validation is still pending. See [CHANGELOG](CHANGELOG.md) and [Development and known limitations](#development-and-known-limitations).
 
 ### Features
 
@@ -155,7 +154,7 @@ The repository is named `PhantasmalChronicle`; the in-game mod name is `Phantasm
 - **NPCs and dialogue:** Branching choices, typewriter text, and in-world dialogue bubbles. Dialogue actions can start quests, advance objectives, set flags, grant items, or open shops. Existing entities can be bound to quest dialogue, with configurable structure-based spawning.
 - **Traveler manuals:** Organize instructions and story content into sections and pages, with quest-linked unlocks and reading objectives.
 - **Wallets and trading:** Define item currencies, wallet shops, and standalone trades. By default, balances come from matching items held by the player; the source also includes Lightman's Currency integration.
-- **External content and reloading:** Define quests, dialogue, NPC bindings, wallets, shops, and trades in JSON, then load changes with a reload command. The runtime also retains a local editor reload interface.
+- **External content and reloading:** Define quests, dialogue, NPC bindings, wallets, shops, and trades in JSON, then load changes with a reload command.
 
 These descriptions reflect modules present in the source. Build and runtime validation limits are listed below.
 
@@ -180,7 +179,7 @@ Third-party mod JARs are not distributed with this repository. The FTB / Archite
 
 ### Installation and first content pack
 
-Once you have a mod JAR that has **passed build and runtime validation**:
+Install the release JAR:
 
 1. Prepare a Minecraft 1.20.1 + Forge instance and place the JAR in `mods/`. Multiplayer clients and the server should use the same mod version.
 2. Create `config/phantasmbriefing/briefing_pack/` inside the instance and add your content. Use [examples/briefing_pack](examples/briefing_pack) as a format reference, checking quest and dialogue references before use.
@@ -205,11 +204,7 @@ JSON can also be supplied through a datapack under `data/<namespace>/<directory>
 
 ### Editing and reloading content
 
-The repository includes the [Phantasm Maker web editor](tools/phantasm_maker/index.html) and its [bilingual guide](tools/phantasm_maker/README.md). Download the repository, open the local `index.html` in a browser supporting directory access, and select your modpack root. Edit quests, traveler manuals, dialogues, NPCs, and economy content, then validate and write the content pack. The GitHub file page displays source code; it does not run the editor.
-
-You can also use a text editor and the examples to create JSON files, place them in the appropriate `briefing_pack` subdirectories, check IDs and references, and run `/pbriefing reload` or `/reload`.
-
-The runtime's editor reload bridge still listens only on `127.0.0.1:38471`. For a remote server, transfer the content pack to that server and have an administrator reload it.
+Edit JSON content using the examples, copy files into the corresponding briefing_pack directories, check IDs and references, then run /pbriefing reload or /reload. For a remote server, synchronize the files before reloading.
 
 ### Common administrative commands
 
@@ -244,12 +239,12 @@ sh ./gradlew build
 sh ./gradlew runClient
 ```
 
-The first build requires network access to download Gradle, Forge, and dependencies. Successful builds produce JARs in `build/libs/`; the current filename is `phantasmbriefing-alpha-0.1.0+build.1.jar`. The `releaseMod` task performs a clean rebuild. Building requires only the distributed sources, resources, build configuration, and declared external dependencies.
+The first build requires network access to download Gradle, Forge, and dependencies. Successful builds produce JARs in `build/libs/`; the current filename is `phantasmbriefing-release-1.0.0.jar`. The `releaseMod` task performs a clean rebuild. Building requires only the distributed sources, resources, build configuration, and declared external dependencies.
 
 **Limitations of the current source snapshot:**
 
 - Validation covers Java compilation, resource processing, and JAR packaging; it does not establish that all gameplay or multiplayer scenarios pass.
-- Quest tracking and journal packet layouts have changed, and the protocol version is now `15`. Clients and servers must use the same version; the older protocol `14` is incompatible.
+- Quest tracking and journal packet layouts have changed, and the protocol version is now `17`. Clients and servers must use the same version; protocols `15` and `16` are incompatible.
 - Dialogue sound definitions need matching audio resources. Default dialogue audio is not bundled in this repository; content requiring sound should provide a matching client resource pack.
 - The examples and runtime are evolving; some older fields or example references may be inconsistent. Use the current Java data parsers as the source of truth for new content.
 
@@ -262,7 +257,6 @@ When reporting a problem, include the mod version or commit, reproduction steps,
 | `src/main/java/` | Mod source code |
 | `src/main/resources/` | Mod metadata, translations, and assets |
 | `examples/briefing_pack/` | Example external content |
-| `tools/phantasm_maker/` | Phantasm Maker web editor and usage guide |
 | `gradle/`, `gradlew*` | Gradle Wrapper |
 | `CHANGELOG.md` | User-facing version notes |
 

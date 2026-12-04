@@ -6,8 +6,6 @@ import com.phantasm.briefing.network.packet.OpenQuestJournalS2CPacket;
 import com.phantasm.briefing.network.packet.OpenQuestTreeS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletScreenS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletShopS2CPacket;
-import com.phantasm.briefing.network.packet.PreviewDialogueVoiceS2CPacket;
-import com.phantasm.briefing.network.packet.RefreshQuestContentS2CPacket;
 import com.phantasm.briefing.network.packet.SetQuestTrackerHudVisibilityS2CPacket;
 import com.phantasm.briefing.network.packet.SyncQuestHintTargetS2CPacket;
 import com.phantasm.briefing.network.packet.SyncQuestTrackerS2CPacket;
@@ -41,15 +39,7 @@ public final class ClientPacketBridge {
         requireHandler().handle(packet);
     }
 
-    public static void handle(PreviewDialogueVoiceS2CPacket packet) {
-        requireHandler().handle(packet);
-    }
-
     public static void handle(OpenQuestJournalS2CPacket packet) {
-        requireHandler().handle(packet);
-    }
-
-    public static void handle(RefreshQuestContentS2CPacket packet) {
         requireHandler().handle(packet);
     }
 
@@ -92,13 +82,7 @@ public final class ClientPacketBridge {
         default void handle(CloseDialogueSessionS2CPacket packet) {
         }
 
-        default void handle(PreviewDialogueVoiceS2CPacket packet) {
-        }
-
         default void handle(OpenQuestJournalS2CPacket packet) {
-        }
-
-        default void handle(RefreshQuestContentS2CPacket packet) {
         }
 
         default void handle(OpenQuestTreeS2CPacket packet) {

@@ -13,7 +13,6 @@ import com.phantasm.briefing.event.QuestNpcCommandEvents;
 import com.phantasm.briefing.event.QuestNpcProtectionEvents;
 import com.phantasm.briefing.event.NpcStructureSpawnEvents;
 import com.phantasm.briefing.event.StructureSearchCompatEvents;
-import com.phantasm.briefing.event.EditorHotReloadEvents;
 import com.phantasm.briefing.integration.FTBIntegrationHelper;
 import com.phantasm.briefing.network.ModNetwork;
 import com.phantasm.briefing.registry.ModEntityTypes;
@@ -56,7 +55,6 @@ public final class PhantasmBriefing {
         MinecraftForge.EVENT_BUS.register(new QuestEntityHintEvents());
         MinecraftForge.EVENT_BUS.register(new QuestObjectiveProgressEvents());
         MinecraftForge.EVENT_BUS.register(new PlayerDataEvents());
-        MinecraftForge.EVENT_BUS.register(new EditorHotReloadEvents());
         MinecraftForge.EVENT_BUS.register(new StructureSearchCompatEvents());
     }
 

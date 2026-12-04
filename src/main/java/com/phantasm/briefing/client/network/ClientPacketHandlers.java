@@ -2,7 +2,6 @@ package com.phantasm.briefing.client.network;
 
 import com.phantasm.briefing.client.ClientDialogueSession;
 import com.phantasm.briefing.client.ContentTextureCache;
-import com.phantasm.briefing.client.DialogueTypewriterSoundPlayer;
 import com.phantasm.briefing.client.QuestTrackerClientState;
 import com.phantasm.briefing.client.screen.QuestJournalScreen;
 import com.phantasm.briefing.client.screen.QuestTreeScreen;
@@ -16,8 +15,6 @@ import com.phantasm.briefing.network.packet.OpenQuestJournalS2CPacket;
 import com.phantasm.briefing.network.packet.OpenQuestTreeS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletScreenS2CPacket;
 import com.phantasm.briefing.network.packet.OpenWalletShopS2CPacket;
-import com.phantasm.briefing.network.packet.PreviewDialogueVoiceS2CPacket;
-import com.phantasm.briefing.network.packet.RefreshQuestContentS2CPacket;
 import com.phantasm.briefing.network.packet.SetQuestTrackerHudVisibilityS2CPacket;
 import com.phantasm.briefing.network.packet.SyncQuestHintTargetS2CPacket;
 import com.phantasm.briefing.network.packet.SyncQuestTrackerS2CPacket;
@@ -42,11 +39,6 @@ public final class ClientPacketHandlers implements ClientPacketBridge.Handler {
     }
 
     @Override
-    public void handle(PreviewDialogueVoiceS2CPacket packet) {
-        DialogueTypewriterSoundPlayer.playPreview(packet.soundEventId(), packet.volume());
-    }
-
-    @Override
     public void handle(OpenQuestJournalS2CPacket packet) {
         Minecraft minecraft = Minecraft.getInstance();
         QuestJournalScreen current = minecraft.screen instanceof QuestJournalScreen journal ? journal : null;
@@ -59,26 +51,6 @@ public final class ClientPacketHandlers implements ClientPacketBridge.Handler {
             next.openManualAutomatically(packet.autoOpenTarget());
         }
         minecraft.setScreen(next);
-    }
-
-    @Override
-    public void handle(RefreshQuestContentS2CPacket packet) {
-        Minecraft minecraft = Minecraft.getInstance();
-        if (minecraft.screen instanceof QuestJournalScreen current) {
-            ContentTextureCache.clear();
-            QuestJournalScreen next = new QuestJournalScreen(
-                    packet.journal().entries(),
-                    packet.journal().manuals()
-            );
-            next.restoreStateFrom(current);
-            minecraft.setScreen(next);
-            return;
-        }
-        if (minecraft.screen instanceof QuestTreeScreen) {
-            minecraft.setScreen(new QuestTreeScreen(
-                    new QuestTreeSnapshot(packet.tree().nodes(), packet.tree().edges())
-            ));
-        }
     }
 
     @Override
